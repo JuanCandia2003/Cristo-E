@@ -27,7 +27,6 @@ export default function ImageGallery({ images }) {
         {images.map((img, i) => (
           <div key={i} className="gallery-item" onClick={() => setSelectedIndex(i)}>
             <img src={img.src} alt={img.alt} loading="lazy" />
-            {img.caption && <div className="gallery-caption">{img.caption}</div>}
           </div>
         ))}
       </div>
@@ -42,13 +41,6 @@ export default function ImageGallery({ images }) {
             </button>
 
             <img src={images[selectedIndex].src} alt={images[selectedIndex].alt} />
-
-            {images[selectedIndex].caption && (
-              <p className="gallery-modal-caption">{images[selectedIndex].caption}</p>
-            )}
-            {images[selectedIndex].sub && (
-              <p className="gallery-modal-sub">{images[selectedIndex].sub}</p>
-            )}
 
             <button className="modal-nav modal-next" onClick={() => setSelectedIndex((selectedIndex + 1) % images.length)} aria-label="Siguiente">
               <svg viewBox="0 0 24 24"><polyline points="9,6 15,12 9,18" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/></svg>

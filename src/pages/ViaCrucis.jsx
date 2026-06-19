@@ -19,10 +19,15 @@ const stations = [
 ]
 
 const galleryImages = [
-  { src: '/images/viacrucis-station.png', alt: 'Estación del Vía Crucis', caption: 'Estación III — Jesús cae por primera vez' },
-  { src: '/images/viacrucis-station.png', alt: 'Estación de piedra', caption: 'Detalle de estación en piedra tallada' },
-  { src: '/images/viacrucis-station.png', alt: 'Camino del Vía Crucis', caption: 'El sendero entre estaciones' },
-  { src: '/images/viacrucis-station.png', alt: 'Vía Crucis en el cerro', caption: 'Recorrido de las 14 estaciones' },
+  { src: '/images/crucis-1.jpg', alt: 'Estación I', caption: 'Estación I — Jesús es condenado a muerte' },
+  { src: '/images/crucis-2.jpg', alt: 'Estación II', caption: 'Estación II — Jesús carga con la Cruz' },
+  { src: '/images/crucis-3.jpg', alt: 'Estación III', caption: 'Estación III — Jesús cae por primera vez' },
+  { src: '/images/crucis-4.jpg', alt: 'Estación IV', caption: 'Estación IV — Jesús encuentra a su Madre' },
+  { src: '/images/crucis-5.jpg', alt: 'Estación V', caption: 'Estación V — Simón ayuda a llevar la Cruz' },
+  { src: '/images/crucis-6.jpg', alt: 'Estación VI', caption: 'Estación VI — La Verónica limpia el rostro de Jesús' },
+  { src: '/images/crucis-7.jpg', alt: 'Estación VII', caption: 'Estación VII — Jesús cae por segunda vez' },
+  { src: '/images/crucis-8.jpg', alt: 'Estación VIII', caption: 'Estación VIII — Jesús consuela a las mujeres' },
+  { src: '/images/crucis-9.jpg', alt: 'Estación IX', caption: 'Estación IX — Jesús cae por tercera vez' },
 ]
 
 export default function ViaCrucis({ setView }) {
@@ -30,11 +35,13 @@ export default function ViaCrucis({ setView }) {
     <>
       {/* HERO */}
       <section className="subpage-hero" id="viacrucis-hero">
-        <div className="hero-bg" style={{ backgroundImage: 'url(/images/viacrucis-station.png)' }} />
+        <video className="hero-bg" autoPlay muted loop playsInline>
+          <source src="/videos/crusis.mp4" type="video/mp4" />
+        </video>
         <div className="hero-overlay" style={{ background: 'linear-gradient(180deg, rgba(87,99,41,0.4), rgba(0,0,0,0.7))' }} />
         <div className="hero-content">
           <button className="back-btn" onClick={() => setView('landing')}>
-            <svg viewBox="0 0 24 24" style={{ width: 16, height: 16 }}><polyline points="15,18 9,12 15,6" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+            <svg viewBox="0 0 24 24" style={{ width: 16, height: 16 }}><polyline points="15,18 9,12 15,6" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
             Volver al inicio
           </button>
           <span className="subpage-handwriting">Recorrido de fe</span>
@@ -50,6 +57,7 @@ export default function ViaCrucis({ setView }) {
 
         <h2>Las 14 Estaciones</h2>
         <p>El Vía Crucis del Cerro San Pedro es un recorrido espiritual que acompaña a los peregrinos en su ascenso hacia el Cristo de la Concordia. Cada estación está marcada con un monumento de piedra tallada que representa un momento de la Pasión de Cristo.</p>
+        <p>En el camino te encuentras con Las 14 Estaciones del Vía Crucis. Son 14 paradas marcadas con monumentos de piedra tallada, hechos con un detalle increíble, donde cada uno te va contando un momento de la Pasión de Cristo. Es la combinación perfecta entre esfuerzo físico, arte local y fe, que hace que la subida sea muchísimo más dinámica, profunda y con un significado especial en cada paso que das.</p>
 
         <div className="card-grid" style={{ marginTop: '2rem', gap: '1.5rem' }}>
           {stations.map((s) => (
@@ -66,7 +74,7 @@ export default function ViaCrucis({ setView }) {
         <ImageGallery images={galleryImages} />
 
         <h2>Información del Recorrido</h2>
-          <div className="card-grid" style={{ marginTop: '1.5rem', gap: '1.5rem' }}>
+        <div className="card-grid" style={{ marginTop: '1.5rem', gap: '1.5rem' }}>
           <div className="trail-card" style={{ borderLeftColor: 'var(--color-citrus)' }}>
             <h3 style={{ fontSize: '1.1rem', fontWeight: 700, marginBottom: '0.5rem', color: 'var(--color-citrus)' }}>📏 Distancia</h3>
             <p style={{ fontSize: '0.9rem', color: 'var(--color-text-light)' }}>Aproximadamente 2.5 km de ascenso con 1.399 gradas</p>
