@@ -31,8 +31,8 @@ const timelineItems = [
 
 const galleryImages = [
   { src: '/images/historia-construccion.png', alt: 'Construcción del Cristo', caption: 'Scaffolding y obra gruesa del Cristo (circa 1989)' },
-  { src: '/images/hero-landing.png', alt: 'Monumento Finalizado', caption: 'El monumento hoy, símbolo de la fe y hospitalidad cochabambina' },
-  { src: '/images/flora-fauna.png', alt: 'Cerro San Pedro histórico', caption: 'Cerro San Pedro antes del desarrollo turístico' },
+  { src: '/images/historia-construccion.png', alt: 'Monumento Finalizado', caption: 'El monumento hoy, símbolo de la fe y hospitalidad cochabambina' },
+  { src: '/images/historia-construccion.png', alt: 'Cerro San Pedro histórico', caption: 'Cerro San Pedro antes del desarrollo turístico' },
   { src: '/images/historia-construccion.png', alt: 'Trabajadores en la obra', caption: 'Obreros trabajando en los brazos extendidos' }
 ]
 
@@ -41,15 +41,17 @@ export default function Historia({ setView }) {
     <>
       <section className="subpage-hero" id="historia-hero">
         <div className="hero-bg" style={{ backgroundImage: 'url(/images/historia-construccion.png)' }} />
-        <div className="hero-overlay" style={{ background: 'linear-gradient(180deg, rgba(242,139,12,0.3), rgba(0,0,0,0.6))' }} />
+        <div className="hero-overlay" style={{ background: 'linear-gradient(180deg, rgba(87,99,41,0.4), rgba(0,0,0,0.7))' }} />
         <div className="hero-content">
           <button className="back-btn" onClick={() => setView('landing')}>
-            <svg viewBox="0 0 24 24"><polyline points="15,18 9,12 15,6" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+            <svg viewBox="0 0 24 24" style={{ width: 16, height: 16 }}><polyline points="15,18 9,12 15,6" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
             Volver al inicio
           </button>
-          <h1>Historia y Construcción</h1>
-          <p>Descubre el origen, el proceso de construcción y los hitos históricos del Cristo de la Concordia.</p>
+          <span className="subpage-handwriting">Legado monumental</span>
+          <h1 className="subpage-title">Historia</h1>
+          <p>Descubre el origen, el proceso de construcción y los hitos históricos del Cristo de la Concordia, el monumento más emblemático de Cochabamba.</p>
         </div>
+        <div className="subpage-hero-curve" />
       </section>
 
       <div className="page-content">
@@ -78,18 +80,18 @@ export default function Historia({ setView }) {
         <ImageGallery images={galleryImages} />
 
         <h2>Datos Curiosos del Monumento</h2>
-        <div className="card-grid" style={{ marginTop: '1rem' }}>
+        <div className="card-grid" style={{ marginTop: '1.5rem', gap: '1.5rem' }}>
           <div className="trail-card" style={{ borderLeftColor: 'var(--color-terracotta)' }}>
-            <h3 style={{ fontSize: '1rem', fontWeight: 600, color: 'var(--color-terracotta)', marginBottom: '0.5rem' }}>👐 Envergadura</h3>
-            <p style={{ fontSize: '0.9rem', color: 'var(--color-text-light)' }}>Los brazos extendidos del Cristo tienen una envergadura total de 32.87 metros.</p>
+            <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--color-terracotta)', marginBottom: '0.5rem' }}>👐 Envergadura</h3>
+            <p style={{ fontSize: '0.9rem', color: 'var(--color-text-light)', lineHeight: 1.4 }}>Los brazos extendidos del Cristo tienen una envergadura total de 32.87 metros.</p>
           </div>
           <div className="trail-card" style={{ borderLeftColor: 'var(--color-terracotta)' }}>
-            <h3 style={{ fontSize: '1rem', fontWeight: 600, color: 'var(--color-terracotta)', marginBottom: '0.5rem' }}>🚶 Escaleras Interiores</h3>
-            <p style={{ fontSize: '0.9rem', color: 'var(--color-text-light)' }}>En el interior del Cristo hay 1.399 escalones que permiten subir hasta los brazos, desde donde hay miradores.</p>
+            <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--color-terracotta)', marginBottom: '0.5rem' }}>🚶 Escaleras Interiores</h3>
+            <p style={{ fontSize: '0.9rem', color: 'var(--color-text-light)', lineHeight: 1.4 }}>En el interior del Cristo hay 1.399 escalones que permiten subir hasta los brazos, desde donde hay miradores.</p>
           </div>
           <div className="trail-card" style={{ borderLeftColor: 'var(--color-terracotta)' }}>
-            <h3 style={{ fontSize: '1rem', fontWeight: 600, color: 'var(--color-terracotta)', marginBottom: '0.5rem' }}>⛰️ Altura del Cerro</h3>
-            <p style={{ fontSize: '0.9rem', color: 'var(--color-text-light)' }}>La estatua está situada a 2.840 metros sobre el nivel del mar, elevándose 265 metros sobre el valle de Cochabamba.</p>
+            <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--color-terracotta)', marginBottom: '0.5rem' }}>⛰️ Altura del Cerro</h3>
+            <p style={{ fontSize: '0.9rem', color: 'var(--color-text-light)', lineHeight: 1.4 }}>La estatua está situada a 2.840 metros sobre el nivel del mar, elevándose 265 metros sobre el valle de Cochabamba.</p>
           </div>
         </div>
       </div>

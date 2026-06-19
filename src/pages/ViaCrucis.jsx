@@ -20,11 +20,9 @@ const stations = [
 
 const galleryImages = [
   { src: '/images/viacrucis-station.png', alt: 'Estación del Vía Crucis', caption: 'Estación III — Jesús cae por primera vez' },
-  { src: '/images/hero-landing.png', alt: 'Vista del Cristo', caption: 'Cristo de la Concordia desde el sendero' },
-  { src: '/images/flora-fauna.png', alt: 'Naturaleza del sendero', caption: 'Vegetación que rodea el Vía Crucis' },
   { src: '/images/viacrucis-station.png', alt: 'Estación de piedra', caption: 'Detalle de estación en piedra tallada' },
-  { src: '/images/hero-landing.png', alt: 'Panorámica del cerro', caption: 'Vista panorámica durante el ascenso' },
   { src: '/images/viacrucis-station.png', alt: 'Camino del Vía Crucis', caption: 'El sendero entre estaciones' },
+  { src: '/images/viacrucis-station.png', alt: 'Vía Crucis en el cerro', caption: 'Recorrido de las 14 estaciones' },
 ]
 
 export default function ViaCrucis({ setView }) {
@@ -33,15 +31,17 @@ export default function ViaCrucis({ setView }) {
       {/* HERO */}
       <section className="subpage-hero" id="viacrucis-hero">
         <div className="hero-bg" style={{ backgroundImage: 'url(/images/viacrucis-station.png)' }} />
-        <div className="hero-overlay" style={{ background: 'linear-gradient(180deg, rgba(217,49,11,0.3), rgba(0,0,0,0.6))' }} />
+        <div className="hero-overlay" style={{ background: 'linear-gradient(180deg, rgba(87,99,41,0.4), rgba(0,0,0,0.7))' }} />
         <div className="hero-content">
           <button className="back-btn" onClick={() => setView('landing')}>
-            <svg viewBox="0 0 24 24"><polyline points="15,18 9,12 15,6" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+            <svg viewBox="0 0 24 24" style={{ width: 16, height: 16 }}><polyline points="15,18 9,12 15,6" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
             Volver al inicio
           </button>
-          <h1>Vía Crucis</h1>
+          <span className="subpage-handwriting">Recorrido de fe</span>
+          <h1 className="subpage-title">Vía Crucis</h1>
           <p>Un camino de fe y devoción a través de las 14 estaciones que ascienden al Cristo de la Concordia.</p>
         </div>
+        <div className="subpage-hero-curve" />
       </section>
 
       {/* CONTENIDO */}
@@ -51,12 +51,12 @@ export default function ViaCrucis({ setView }) {
         <h2>Las 14 Estaciones</h2>
         <p>El Vía Crucis del Cerro San Pedro es un recorrido espiritual que acompaña a los peregrinos en su ascenso hacia el Cristo de la Concordia. Cada estación está marcada con un monumento de piedra tallada que representa un momento de la Pasión de Cristo.</p>
 
-        <div className="card-grid" style={{ marginTop: '1.5rem' }}>
+        <div className="card-grid" style={{ marginTop: '2rem', gap: '1.5rem' }}>
           {stations.map((s) => (
-            <div className="station-card" key={s.num} style={{ padding: '1.25rem' }}>
+            <div className="station-card" key={s.num}>
               <span className="station-number">{s.num}</span>
-              <h3 style={{ fontSize: '1rem', fontWeight: 600, marginBottom: '0.35rem' }}>{s.title}</h3>
-              <p style={{ fontSize: '0.85rem', color: 'var(--color-text-light)' }}>{s.desc}</p>
+              <h3 style={{ fontSize: '1.1rem', fontWeight: 700, marginBottom: '0.5rem', color: 'var(--color-text)' }}>{s.title}</h3>
+              <p style={{ fontSize: '0.88rem', color: 'var(--color-text-light)', lineHeight: 1.4 }}>{s.desc}</p>
             </div>
           ))}
         </div>
@@ -66,17 +66,17 @@ export default function ViaCrucis({ setView }) {
         <ImageGallery images={galleryImages} />
 
         <h2>Información del Recorrido</h2>
-        <div className="card-grid" style={{ marginTop: '1rem' }}>
-          <div className="trail-card">
-            <h3 style={{ fontSize: '1rem', fontWeight: 600, marginBottom: '0.5rem' }}>📏 Distancia</h3>
+          <div className="card-grid" style={{ marginTop: '1.5rem', gap: '1.5rem' }}>
+          <div className="trail-card" style={{ borderLeftColor: 'var(--color-citrus)' }}>
+            <h3 style={{ fontSize: '1.1rem', fontWeight: 700, marginBottom: '0.5rem', color: 'var(--color-citrus)' }}>📏 Distancia</h3>
             <p style={{ fontSize: '0.9rem', color: 'var(--color-text-light)' }}>Aproximadamente 2.5 km de ascenso con 1.399 gradas</p>
           </div>
-          <div className="trail-card">
-            <h3 style={{ fontSize: '1rem', fontWeight: 600, marginBottom: '0.5rem' }}>⏱️ Duración</h3>
+          <div className="trail-card" style={{ borderLeftColor: 'var(--color-sky)' }}>
+            <h3 style={{ fontSize: '1.1rem', fontWeight: 700, marginBottom: '0.5rem', color: 'var(--color-sky)' }}>⏱️ Duración</h3>
             <p style={{ fontSize: '0.9rem', color: 'var(--color-text-light)' }}>Entre 45 minutos y 1.5 horas según el ritmo</p>
           </div>
-          <div className="trail-card">
-            <h3 style={{ fontSize: '1rem', fontWeight: 600, marginBottom: '0.5rem' }}>🌡️ Mejor Época</h3>
+          <div className="trail-card" style={{ borderLeftColor: 'var(--color-olive)' }}>
+            <h3 style={{ fontSize: '1.1rem', fontWeight: 700, marginBottom: '0.5rem', color: 'var(--color-olive)' }}>🌡️ Mejor Época</h3>
             <p style={{ fontSize: '0.9rem', color: 'var(--color-text-light)' }}>Todo el año. Clima templado entre 15°C y 25°C</p>
           </div>
         </div>
